@@ -34,7 +34,11 @@
             {% if xdebugLink is null %}
                 {% set xdebugLink = '#' %}
             {% endif %}
-            <span class="label label-important pull-right file_line"><a href="{{ xdebugLink }}">{{ callFile }} : {{ callLine }}</a></span>
+            {% if callFile is not null %}
+                <span class="label label-important pull-right file_line">
+                    <a href="{{ xdebugLink }}">{{ callFile }} : {{ callLine }}</a>
+                </span>
+            {% endif %}
         </div>
 
     </div>
